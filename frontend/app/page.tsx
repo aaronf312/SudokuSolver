@@ -84,7 +84,7 @@ export default function SudokuPage() {
   const handleNewBoard = async () => {
     setErrorMessage(null);
     try {
-      const response = await fetch("http://localhost:8000/getBoard");
+      const response = await fetch("http://localhost:8000/getSavedBoard");
 
       const data = await response.json();
 
