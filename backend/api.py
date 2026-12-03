@@ -1,8 +1,10 @@
 
+import random
+
 import requests
 from pydantic import BaseModel,Field
 
-from puzzle_utils import PUZZLE_API_QUERY, PUZZLE_API_URL
+from puzzle_utils import PUZZLE_API_QUERY, PUZZLE_API_URL, load_puzzles
 from typing import List
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -31,6 +33,17 @@ def get_unsolved():
     solution = grid_info['solution']
     return {"board": board}
 
+
+@app.get("/getSavedBoard")
+def get_saved_board():
+    """Serve a random puzzle from the locally stored puzzle set."""
+    try:
+        puzzles = load_puzzles()
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="Puzzle store unavailable.") from exc
+    if not puzzles:
+        raise HTTPException(status_code=503, detail="Puzzle store is empty.")
+    return {"board": random.choice(puzzles)}
 
 
 cols = '123456789'
