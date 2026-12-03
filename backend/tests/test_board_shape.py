@@ -36,3 +36,10 @@ def test_get_board_returns_correct_shape(client, stub_api_response, valid_board)
     board = response.json()["board"]
     assert validate_board(board)
     assert board == valid_board
+
+
+def test_get_board_times_out_external_request(client, stub_api_response):
+    client.get("/getBoard")
+
+    _, kwargs = stub_api_response[0]
+    assert kwargs["timeout"] == 5
