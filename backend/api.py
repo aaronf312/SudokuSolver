@@ -1,6 +1,8 @@
 
 import requests
 from pydantic import BaseModel,Field
+
+from puzzle_utils import PUZZLE_API_QUERY, PUZZLE_API_URL
 from typing import List
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,8 +19,10 @@ app.add_middleware(
 
 @app.get("/getBoard")
 def get_unsolved():
-    url = "https://sudoku-api.vercel.app/api/dosuku?query={newboard(limit:1){grids{value,solution}}}"
-    response = requests.get(url)
+    response = requests.get(
+        PUZZLE_API_URL, params={"query": PUZZLE_API_QUERY}, timeout=5
+    )
+    response.raise_for_status()
     data = response.json()
 
     grid_info = data['newboard']['grids'][0]

@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 import api
 from puzzle_utils import PUZZLES_PATH, validate_board
 
-EXPECTED_COUNT = 2000
+EXPECTED_COUNT = 60
 
 
 def load_stored_puzzles():

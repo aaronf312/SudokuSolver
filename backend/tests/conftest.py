@@ -62,6 +62,9 @@ def stub_api_response(api_response, monkeypatch):
     calls = []
 
     class StubResponse:
+        def raise_for_status(self):
+            pass
+
         def json(self):
             return api_response
 
