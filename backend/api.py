@@ -4,7 +4,7 @@ import random
 import requests
 from pydantic import BaseModel,Field
 
-from puzzle_utils import PUZZLE_API_QUERY, PUZZLE_API_URL, load_puzzles
+from puzzle_utils import PUZZLE_API_QUERY, PUZZLE_API_URL, load_puzzles, validate_board
 from typing import List
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -203,6 +203,8 @@ class SudokuInput(BaseModel):
 @app.post("/solve")
 def solve_sudoku(data: SudokuInput):
     board = data.board
+    if not validate_board(board):
+        raise HTTPException(status_code=422, detail="Invalid board.")
     valueMap = getCoordinates(board)
     peers = findPeers(unitList,valueMap)
     values = reduce_puzzle(valueMap, peers)

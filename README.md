@@ -29,7 +29,7 @@ A high-performance Sudoku solver featuring a constraint-propagation and backtrac
 | Endpoint | Puzzle source | Notes |
 | --- | --- | --- |
 | `GET /getSavedBoard` | Local store (`backend/puzzles.json`) | Used by the frontend. Returns `{"board": number[][]}`. Returns HTTP 503 if the store is missing, malformed, or empty. |
-| `POST /solve` | Request body `{"board": number[][]}` | Returns `{"solution": number[][]}`. |
+| `POST /solve` | Request body `{"board": number[][]}` | Returns `{"solution": number[][]}`; HTTP 422 for a malformed or unsolvable board. |
 | `GET /getBoard` | External Dosuku API | Legacy endpoint kept for compatibility. Uses a 5-second request timeout. |
 
 The store is a JSON array of 9x9 integer grids, with `0` representing an empty cell. It currently contains 60 puzzles.
