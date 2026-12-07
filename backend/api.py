@@ -2,7 +2,7 @@
 import random
 
 import requests
-from pydantic import BaseModel,Field
+from pydantic import BaseModel
 
 from puzzle_utils import PUZZLE_API_QUERY, PUZZLE_API_URL, load_puzzles
 from typing import List
@@ -30,7 +30,6 @@ def get_unsolved():
     grid_info = data['newboard']['grids'][0]
 
     board = grid_info['value']
-    solution = grid_info['solution']
     return {"board": board}
 
 
@@ -99,7 +98,6 @@ rowGroups = getRowGroups()
 colGroups = getColGroups()
 boxGroups = getBoxGroups()
 
-global unitList
 unitList = rowGroups + colGroups + boxGroups
 
 def findPeers(unitlist,valueMap):
@@ -107,7 +105,7 @@ def findPeers(unitlist,valueMap):
 
     for c in valueMap:
         cVals = set()
-        for unit in unitList:
+        for unit in unitlist:
             if c in unit:
                 for r in unit:
                     if r != c:
@@ -182,7 +180,6 @@ def recursive_search(values,peers):
         if len(value) > max_len:
             max_len = len(value)
     if max_len == 1:
-        print("IS GOOD")
         return values
     if min_len == 0:
         return False
