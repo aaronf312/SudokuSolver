@@ -1,7 +1,7 @@
 """Checks that the backend actually ships a usable local puzzle store.
 
-These tests fail until the store lands in the 'saving puzzles to backend'
-change; that is intentional so the store is never silently absent.
+These tests avoid the external API: they verify the committed store exists,
+is well formed and unique, and that every puzzle can be solved by /solve.
 """
 
 import json
